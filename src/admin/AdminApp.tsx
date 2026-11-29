@@ -11,6 +11,7 @@ import PromotePanel from "./PromotePanel";
 import RegistrationsPanel from "./RegistrationsPanel";
 import StatsPanel from "./StatsPanel";
 import VisitsPanel from "./VisitsPanel";
+import CustomersPanel from "./CustomersPanel";
 
 export interface Session { token: string; username: string; role: "admin" | "editor" | "member" }
 
@@ -83,7 +84,7 @@ export default function AdminApp() {
     ["stats", "Lượt bấm trên hub"],
     ...ENTITIES.map((e) => [e.key, e.label] as [Tab, string]),
     ["promote", "Quảng bá"],
-    ...(session.role === "admin" ? ([["users", "Người dùng & quyền"], ["audit", "Nhật ký"], ["data", "Sao lưu"]] as Array<[Tab, string]>) : []),
+    ...(session.role === "admin" ? ([["customers", "Khách hàng"], ["users", "Người dùng & quyền"], ["audit", "Nhật ký"], ["data", "Sao lưu"]] as Array<[Tab, string]>) : []),
   ];
   const onAuthError = (e: unknown) => { if (e instanceof ApiError && e.status === 401) logout(); };
   const def = ENTITIES.find((e) => e.key === tab);
@@ -113,6 +114,7 @@ export default function AdminApp() {
         {tab === "visits" && <VisitsPanel session={session} onAuthError={onAuthError} />}
         {tab === "stats" && <StatsPanel session={session} onAuthError={onAuthError} />}
         {tab === "promote" && <PromotePanel />}
+        {tab === "customers" && <CustomersPanel session={session} onAuthError={onAuthError} />}
         {tab === "users" && <UsersPanel session={session} onAuthError={onAuthError} />}
         {tab === "audit" && <AuditPanel session={session} onAuthError={onAuthError} />}
         {tab === "data" && <DataPanel session={session} onAuthError={onAuthError} />}

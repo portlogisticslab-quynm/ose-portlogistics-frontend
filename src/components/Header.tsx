@@ -52,6 +52,10 @@ export default function Header({ lang }: { lang: Lang }) {
             title={t(lang, "nav.lang")}>
             {other.toUpperCase()}
           </a>
+          <a href="/account/" rel="nofollow"
+            className="rounded-md border border-sonar/60 px-3 py-1.5 text-sm text-white transition hover:bg-sonar/20">
+            {lang === "vi" ? "Tài khoản" : "Account"}
+          </a>
           <a href="/admin/" rel="nofollow"
             className="hidden items-center gap-1.5 rounded-md bg-white/10 px-3 py-1.5 text-sm text-white transition hover:bg-white/20 sm:inline-flex">
             <IconShield size={16} /> {t(lang, "nav.admin")}
